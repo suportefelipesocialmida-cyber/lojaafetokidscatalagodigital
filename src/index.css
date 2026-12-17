@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+}
+
+@keyframes lummi-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-lummi-marquee {
+  display: flex;
+  width: max-content;
+  animation: lummi-marquee 26s linear infinite;
+}
+
+.animate-lummi-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes lummi-story-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-lummi-story-progress {
+  transform-origin: left center;
+  animation: lummi-story-progress 2.8s linear forwards;
+}
+
+@keyframes ios-push-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-ios-push {
+  animation: ios-push-drop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes afeto-xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 1px currentColor);
+  }
+}
+
+.animate-xmas-bulb-a {
+  animation: afeto-xmas-twinkle 1.8s ease-in-out infinite;
+}
+
+.animate-xmas-bulb-b {
+  animation: afeto-xmas-twinkle 1.8s ease-in-out 0.9s infinite;
+}
+
+@keyframes afeto-santa-glide {
+  0% {
+    transform: translate3d(-160px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 30px), 0, 0);
+  }
+}
+
+@keyframes afeto-sleigh-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(1deg);
+  }
+}
+
+.animate-santa-glide {
+  animation: afeto-santa-glide 9s linear -2.2s infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .animate-santa-glide {
+    animation: afeto-santa-glide 14s linear -4.2s infinite;
+  }
+}
+
+.animate-sleigh-bob {
+  animation: afeto-sleigh-bob 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-xmas-bulb-a,
+  .animate-xmas-bulb-b,
+  .animate-ios-push,
+  .animate-santa-glide,
+  .animate-sleigh-bob {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

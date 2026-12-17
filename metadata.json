@@ -1,0 +1,6 @@
+{
+  "name": "LUMMI — Moda Feminina Autoral",
+  "description": "Loja oficial LUMMI: alfaiataria atemporal, coleções Velvet, Blossom, Denim e Linha Basics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
