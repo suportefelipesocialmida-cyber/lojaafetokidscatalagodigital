@@ -100,7 +100,7 @@ export function ProductCard({
           className={`absolute bottom-2.5 right-2.5 rounded-xl border shadow-[0_3px_10px_rgba(0,0,0,0.14)] flex items-center justify-center transition-colors ${
             isApproved
               ? 'bg-emerald-600 text-white border-emerald-500 hover:bg-emerald-700'
-              : 'bg-white/95 backdrop-blur-xs text-[#132642] border-[#132642]/10 hover:bg-[#132642] hover:text-white'
+              : 'bg-white/95 text-[#132642] border-[#132642]/10 hover:bg-[#132642] hover:text-white'
           } ${compact ? 'w-9 h-9' : 'w-10 h-10'}`}
         >
           {isApproved ? (

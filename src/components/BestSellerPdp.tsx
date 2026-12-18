@@ -41,7 +41,7 @@ export function BestSellerPdp({
   const approvedActive = isApproved || justApproved;
 
   return (
-    <section id="best-seller" className="py-10 md:py-16 bg-white">
+    <section id="best-seller" className="cv-auto py-10 md:py-16 bg-white">
       <div className="max-w-[1280px] mx-auto px-0 md:px-8">
         {/* Heading */}
         <div className="text-center mb-6 md:mb-10 px-4">
@@ -67,6 +67,8 @@ export function BestSellerPdp({
                     src={imgUrl}
                     alt={`${product.name} — vista ${index + 1}`}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover ${
                       index === 0 ? (product.imagePosition ?? 'object-top') : 'object-top'
                     }`}

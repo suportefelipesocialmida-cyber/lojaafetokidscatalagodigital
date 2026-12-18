@@ -34,8 +34,8 @@ export function HeroBannerCarousel({
       return;
     }
 
-    // Videos advance via onEnded, with a 15s safety timeout; photos advance every 4s
-    const delayMs = activeSlide.kind === 'video' ? 15000 : 4000;
+    // Videos advance via onEnded, with a 15s safety timeout; photos advance every 5.5s
+    const delayMs = activeSlide.kind === 'video' ? 15000 : 5500;
     const timer = window.setTimeout(() => {
       setActiveIndex((prev) => getNextHeroSlideIndex(prev, safeSlides.length, 1));
     }, delayMs);
@@ -49,35 +49,37 @@ export function HeroBannerCarousel({
 
   return (
     <section
-      className="relative w-full bg-[#131920] pt-[86px] md:pt-[94px] overflow-hidden"
+      className="relative w-full bg-[#131920] pt-[30px] overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="relative w-full max-w-[680px] mx-auto aspect-[3/4] max-h-[min(780px,calc(100svh-86px))] md:max-h-[min(780px,calc(100svh-94px))] overflow-hidden bg-[#131920]">
+      <div className="relative w-full max-w-[680px] mx-auto aspect-[3/4] max-h-[min(860px,calc(100svh-30px))] overflow-hidden bg-[#131920]">
         {safeSlides.map((slide, idx) => {
           const isCurrent = idx === currentIdx;
           const isNext =
             hasMultiple && idx === getNextHeroSlideIndex(currentIdx, safeSlides.length, 1);
+          if (!isCurrent && !isNext) return null;
+
           const posClass = slide.objectPosition || 'object-top';
 
           return (
             <div
               key={slide.id}
               aria-hidden={!isCurrent}
-              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              className={`absolute inset-0 transition-opacity duration-500 ease-out ${
                 isCurrent ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none z-0'
               }`}
             >
               {slide.kind === 'video' ? (
-                isCurrent || isNext ? (
+                isCurrent ? (
                   <video
-                    key={`${slide.id}-${isCurrent ? 'active' : 'standby'}`}
+                    key={`${slide.id}-active`}
                     src={slide.mediaUrl}
                     poster={slide.posterUrl}
-                    autoPlay={isCurrent}
+                    autoPlay
                     muted
                     playsInline
-                    preload={isCurrent ? 'auto' : 'metadata'}
+                    preload="metadata"
                     onEnded={() => {
                       if (hasMultiple && isCurrent) {
                         handleStep(1);
@@ -91,6 +93,7 @@ export function HeroBannerCarousel({
                     alt={slide.title || 'Afeto Kids — Moda Infantil Masculino'}
                     referrerPolicy="no-referrer"
                     loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover ${posClass} block select-none`}
                   />
                 ) : null
@@ -99,7 +102,9 @@ export function HeroBannerCarousel({
                   src={slide.mediaUrl}
                   alt={slide.title || 'Afeto Kids — Moda Infantil Masculino'}
                   referrerPolicy="no-referrer"
-                  loading={idx === 0 || isCurrent || isNext ? 'eager' : 'lazy'}
+                  loading={idx === 0 || isCurrent ? 'eager' : 'lazy'}
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  decoding="async"
                   className={`w-full h-full object-cover ${posClass} block select-none`}
                 />
               )}
@@ -139,7 +144,7 @@ export function HeroBannerCarousel({
           >
             MODA INFANTIL MASCULINO
           </p>
-          <p className="mt-1.5 text-[11px] sm:text-[12.5px] font-semibold tracking-[0.06em] text-white/95 bg-black/50 backdrop-blur-xs px-3.5 py-1 rounded-full border border-white/25">
+          <p className="mt-1.5 text-[11px] sm:text-[12.5px] font-semibold tracking-[0.06em] text-white/95 bg-black/65 px-3.5 py-1 rounded-full border border-white/25">
             2 a 12 anos · Atacado a partir de R$ 34,99 no PIX · Últimas Peças de Natal
           </p>
           <button

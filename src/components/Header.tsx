@@ -176,7 +176,7 @@ function SantaSleighBackdrop() {
         <div className="animate-sleigh-bob flex items-center">
           <svg
             viewBox="0 0 184 52"
-            className="w-[118px] md:w-[152px] h-auto drop-shadow-[0_2px_3px_rgba(19,38,66,0.18)]"
+            className="w-[118px] md:w-[152px] h-auto"
           >
             {/* Trailing snow sparkles behind sleigh */}
             <circle cx="6" cy="40" r="1.8" fill="#FFFFFF" opacity="0.95" />
@@ -301,9 +301,16 @@ export function Header({
         </div>
       </div>
 
-      {/* Main Navigation Bar with Frosted Winter Sky & Animated Santa Sleigh */}
-      <header className="relative bg-[#DCEEFF]/95 backdrop-blur-md text-[#132642] border-b border-[#B7D7F4] shadow-[0_4px_18px_rgba(19,38,66,0.08)]">
-        <SantaSleighBackdrop />
+      {/* Main Navigation Bar: transparent over hero at top, frosted winter Santa sleigh when scrolling down */}
+      <header
+        data-scrolled={!isOverHero ? 'true' : 'false'}
+        className={`relative transition-colors duration-300 ${
+          isOverHero
+            ? 'bg-transparent text-white border-b border-transparent'
+            : 'bg-[#DCEEFF] text-[#132642] border-b border-[#B7D7F4] shadow-[0_4px_14px_rgba(19,38,66,0.08)]'
+        }`}
+      >
+        {!isOverHero && <SantaSleighBackdrop />}
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 md:px-8 h-14 md:h-16 flex items-center justify-between gap-4">
           {/* Left: Hamburger + Desktop Links */}
@@ -312,40 +319,56 @@ export function Header({
               type="button"
               onClick={onOpenMenu}
               aria-label="Abrir menu de navegação"
-              className="p-2 -ml-2 rounded-md text-[#132642] hover:bg-white/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#132642]"
+              className={`p-2 -ml-2 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                isOverHero
+                  ? 'text-white hover:bg-white/10 focus-visible:outline-white'
+                  : 'text-[#132642] hover:bg-white/60 focus-visible:outline-[#132642]'
+              }`}
             >
               <Menu className="w-6 h-6" strokeWidth={1.8} />
             </button>
 
             <nav
               aria-label="Navegação principal"
-              className="hidden lg:flex items-center gap-5 text-[11px] font-semibold tracking-[0.15em] uppercase text-[#132642] bg-[#E5F3FF]/65 backdrop-blur-[2px] px-3 py-1.5 rounded-full"
+              className={`hidden lg:flex items-center gap-5 text-[11px] font-semibold tracking-[0.15em] uppercase transition-colors ${
+                isOverHero
+                  ? 'text-white'
+                  : 'text-[#132642] bg-[#E5F3FF]/90 px-3 py-1.5 rounded-full'
+              }`}
             >
               <button
                 type="button"
                 onClick={() => onNavigateSection('colecoes')}
-                className="hover:text-[#991B1B] transition-colors whitespace-nowrap shrink-0"
+                className={`transition-colors whitespace-nowrap shrink-0 ${
+                  isOverHero ? 'hover:opacity-75' : 'hover:text-[#991B1B]'
+                }`}
               >
                 Coleções
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection('mais-vendidos')}
-                className="hover:text-[#991B1B] transition-colors whitespace-nowrap shrink-0"
+                className={`transition-colors whitespace-nowrap shrink-0 ${
+                  isOverHero ? 'hover:opacity-75' : 'hover:text-[#991B1B]'
+                }`}
               >
                 Mais Vendidos
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection('linha-basics')}
-                className="hover:text-[#991B1B] transition-colors whitespace-nowrap shrink-0"
+                className={`transition-colors whitespace-nowrap shrink-0 ${
+                  isOverHero ? 'hover:opacity-75' : 'hover:text-[#991B1B]'
+                }`}
               >
                 Polo &amp; Social
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection('best-seller')}
-                className="hover:text-[#991B1B] transition-colors whitespace-nowrap shrink-0"
+                className={`transition-colors whitespace-nowrap shrink-0 ${
+                  isOverHero ? 'hover:opacity-75' : 'hover:text-[#991B1B]'
+                }`}
               >
                 Mais Pedido PIX
               </button>
@@ -376,12 +399,22 @@ export function Header({
           </a>
 
           {/* Right: Search (desktop) + Shopping Bag */}
-          <div className="flex items-center gap-2 bg-[#E5F3FF]/55 backdrop-blur-[2px] rounded-full px-1.5 py-0.5">
+          <div
+            className={`flex items-center gap-2 transition-colors ${
+              isOverHero
+                ? ''
+                : 'bg-[#E5F3FF]/90 rounded-full px-1.5 py-0.5'
+            }`}
+          >
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Buscar produtos"
-              className="hidden sm:inline-flex p-2 rounded-md text-[#132642] hover:bg-white/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#132642]"
+              className={`hidden sm:inline-flex p-2 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                isOverHero
+                  ? 'text-white hover:bg-white/10 focus-visible:outline-white'
+                  : 'text-[#132642] hover:bg-white/60 focus-visible:outline-[#132642]'
+              }`}
             >
               <Search className="w-5 h-5" strokeWidth={1.8} />
             </button>
@@ -390,13 +423,21 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`Abrir sacola de compras (${cartCount} ${cartCount === 1 ? 'item' : 'itens'})`}
-              className="relative p-2 -mr-2 rounded-md text-[#132642] hover:bg-white/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#132642]"
+              className={`relative p-2 -mr-2 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                isOverHero
+                  ? 'text-white hover:bg-white/10 focus-visible:outline-white'
+                  : 'text-[#132642] hover:bg-white/60 focus-visible:outline-[#132642]'
+              }`}
             >
               <ShoppingBag className="w-[22px] h-[22px]" strokeWidth={1.8} />
               {cartCount > 0 && (
                 <span
                   data-testid="cart-badge"
-                  className="absolute top-1 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full text-[10px] font-semibold flex items-center justify-center tabular-nums bg-[#132642] text-white"
+                  className={`absolute top-1 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full text-[10px] font-semibold flex items-center justify-center tabular-nums ${
+                    isOverHero
+                      ? 'bg-white text-black'
+                      : 'bg-[#132642] text-white'
+                  }`}
                 >
                   {cartCount}
                 </span>

@@ -251,6 +251,14 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '1mb' }));
 
+  // Serve local optimized catalog/hero assets with browser cache & range streaming
+  app.use('/assets', (req, res, next) => {
+    if (req.path.startsWith('/catalog/') || req.path.startsWith('/hero/')) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    }
+    next();
+  });
+
   // Serve optimized uploaded media with immutable caching & HTTP Range streaming
   app.use(
     '/uploads',

@@ -44,7 +44,7 @@ export function Footer({ onOpenInfo, onOpenSearch, onOpenBulkMedia }: FooterProp
   return (
     <>
       {/* Community Signup Section (in place of pre-banner Newsletter) */}
-      <section id="comunidade" className="py-10 md:py-12 px-5 bg-white">
+      <section id="comunidade" className="cv-auto py-10 md:py-12 px-5 bg-white">
         <div className="max-w-[400px] mx-auto">
           {!communitySubmitted ? (
             <form onSubmit={handleCommunitySubmit} noValidate>
@@ -129,11 +129,13 @@ export function Footer({ onOpenInfo, onOpenSearch, onOpenBulkMedia }: FooterProp
       </section>
 
       {/* Editorial Fabrics Banner */}
-      <div className="relative w-full h-[180px] sm:h-[240px] md:h-[300px] overflow-hidden bg-neutral-200">
+      <div className="cv-auto relative w-full h-[180px] sm:h-[240px] md:h-[300px] overflow-hidden bg-neutral-200">
         <img
           src={FABRICS_BANNER_IMAGE}
           alt="Tecidos 100% algodão macio Afeto Kids"
           referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white px-4">
@@ -145,7 +147,7 @@ export function Footer({ onOpenInfo, onOpenSearch, onOpenBulkMedia }: FooterProp
       </div>
 
       {/* Main Gray Footer */}
-      <footer className="bg-[#f2f2f2] text-[#1a1a1a] pt-10 pb-12 px-5 md:px-10">
+      <footer className="cv-auto bg-[#f2f2f2] text-[#1a1a1a] pt-10 pb-12 px-5 md:px-10">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
             {/* Newsletter Left Column */}

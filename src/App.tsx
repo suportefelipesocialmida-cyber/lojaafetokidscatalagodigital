@@ -173,9 +173,14 @@ export default function App() {
     [cartItems],
   );
 
+  const lastOverHeroRef = useRef(true);
   useEffect(() => {
     const onScroll = () => {
-      setIsOverHero(window.scrollY < 320);
+      const next = window.scrollY < 160;
+      if (lastOverHeroRef.current !== next) {
+        lastOverHeroRef.current = next;
+        setIsOverHero(next);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -188,7 +193,7 @@ export default function App() {
   );
 
   const collectionProducts = useMemo(
-    () => allProducts.filter((p) => p.collection === activeCollection),
+    () => allProducts.filter((p) => p.collection === activeCollection).slice(0, 8),
     [allProducts, activeCollection],
   );
 
@@ -287,15 +292,8 @@ export default function App() {
           }}
         />
 
-        {/* 2. VIDEO STORIES CAROUSEL */}
-        <VideoStoriesCarousel
-          stories={allStories}
-          products={allProducts}
-          onShopProduct={(product) => setSelectedProduct({ product })}
-        />
-
-        {/* 4. COLEÇÕES SECTION (Atacado a partir de 1 unidade · 2 a 12 anos) */}
-        <section id="colecoes" className="py-10 md:py-14 bg-[#f9f9f9]">
+        {/* 2. COLEÇÕES SECTION (Atacado a partir de 1 unidade · 2 a 12 anos) */}
+        <section id="colecoes" className="cv-auto py-10 md:py-14 bg-[#f9f9f9]">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center px-4">
               <p className="text-[10.5px] font-bold tracking-[0.18em] uppercase text-emerald-700 mb-1">
@@ -345,13 +343,15 @@ export default function App() {
         </section>
 
         {/* 5. MID-PAGE CAMPAIGN BANNER + URBAN/SOCIAL CAROUSEL */}
-        <section className="py-6 md:py-10 bg-white">
+        <section className="cv-auto py-6 md:py-10 bg-white">
           <div className="max-w-[1280px] mx-auto">
             <div className="relative w-full max-w-[780px] mx-auto aspect-[16/11] sm:aspect-[16/9] overflow-hidden mb-5 md:mb-8 bg-[#f4efe8] rounded-xl">
               <img
                 src={CAMPAIGN_BANNER_IMAGE}
                 alt="Coleção Afeto Kids — Kits Atacado 2 a 12 anos"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top block"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
@@ -384,7 +384,7 @@ export default function App() {
         </section>
 
         {/* 6. MAIS VENDIDOS SECTION (FULL DRIVE CATALOG WITH SHOW MORE) */}
-        <section id="mais-vendidos" className="py-10 md:py-14 bg-white">
+        <section id="mais-vendidos" className="cv-auto py-10 md:py-14 bg-white">
           <div className="max-w-[1280px] mx-auto px-4 md:px-8">
             <div className="text-center mb-7">
               <p className="text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#B91C1C] mb-1">
@@ -423,8 +423,15 @@ export default function App() {
           </div>
         </section>
 
+        {/* 6. VIDEO STORIES CAROUSEL (Mid-page below catalog products) */}
+        <VideoStoriesCarousel
+          stories={allStories}
+          products={allProducts}
+          onShopProduct={(product) => setSelectedProduct({ product })}
+        />
+
         {/* 7. COMPRE O LOOK SECTION */}
-        <section id="compre-o-look" className="py-8 md:py-14 bg-white">
+        <section id="compre-o-look" className="cv-auto py-8 md:py-14 bg-white">
           <div className="max-w-[1280px] mx-auto md:px-8">
             <div className="lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
               {/* Editorial Look Photo with Interactive Hotspots */}
@@ -433,6 +440,8 @@ export default function App() {
                   src={HERO_BANNER_IMAGE}
                   alt="Compre o Look — Conjuntos Verão Afeto Kids"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block"
                 />
 
@@ -497,7 +506,7 @@ export default function App() {
         </section>
 
         {/* 8. POLO, SOCIAL & MOLETOM SECTION */}
-        <section id="linha-basics" className="py-10 md:py-14 bg-[#f9f9f9]">
+        <section id="linha-basics" className="cv-auto py-10 md:py-14 bg-[#f9f9f9]">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center px-4 mb-7">
               <h2 className="text-[12.5px] font-medium tracking-[0.22em] uppercase text-[#1a1a1a]">
@@ -524,7 +533,7 @@ export default function App() {
         />
 
         {/* 10. VITRINE KIDS SECTION */}
-        <section id="vitrine-dezembro" className="py-10 md:py-14 bg-white border-t border-neutral-100">
+        <section id="vitrine-dezembro" className="cv-auto py-10 md:py-14 bg-white border-t border-neutral-100">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center px-4 mb-7">
               <h2 className="text-[12.5px] font-medium tracking-[0.22em] uppercase text-[#1a1a1a]">

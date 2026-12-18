@@ -64,11 +64,9 @@
   0%,
   100% {
     opacity: 1;
-    filter: drop-shadow(0 0 4px currentColor);
   }
   50% {
-    opacity: 0.45;
-    filter: drop-shadow(0 0 1px currentColor);
+    opacity: 0.42;
   }
 }
 
@@ -131,4 +129,9 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }

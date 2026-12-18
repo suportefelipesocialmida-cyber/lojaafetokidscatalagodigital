@@ -30,7 +30,7 @@ export function VideoStoriesCarousel({
   const [trackIndex, setTrackIndex] = useState(storyCount);
   const [isTransitionEnabled, setIsTransitionEnabled] = useState(true);
   const [containerWidth, setContainerWidth] = useState(390);
-  const [isInView, setIsInView] = useState(true);
+  const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
   const [pausedMap, setPausedMap] = useState<Record<string, boolean>>({});
@@ -74,13 +74,13 @@ export function VideoStoriesCarousel({
     return () => ro.disconnect();
   }, []);
 
-  // Track visibility in viewport so auto-advance begins cleanly when user sees the stories
+  // Track visibility in viewport so videos load and auto-advance only when near the screen
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
       ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.15 }
+      { threshold: 0.05, rootMargin: '240px 0px' }
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -181,10 +181,11 @@ export function VideoStoriesCarousel({
 
   return (
     <section
+      id="videos"
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="Vídeos Afeto Kids"
-      className="py-6 md:py-10 bg-white overflow-hidden"
+      className="cv-auto py-10 md:py-14 bg-[#f9f9f9] border-y border-neutral-100 overflow-hidden"
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') setIsHovered(true);
       }}
@@ -199,6 +200,16 @@ export function VideoStoriesCarousel({
       }}
     >
       <div className="max-w-[1280px] mx-auto lg:px-8">
+        <div className="text-center px-4 mb-7">
+          <p className="text-[10.5px] font-bold tracking-[0.18em] uppercase text-emerald-700 mb-1">
+            PEÇAS REAIS EM VÍDEO · 2 A 12 ANOS
+          </p>
+          <h2 className="text-[12.5px] font-medium tracking-[0.22em] uppercase text-[#1a1a1a]">
+            VEJA NO DETALHE ANTES DE COMPRAR
+          </h2>
+          <div className="w-7 h-[1.5px] bg-neutral-400 mx-auto mt-2.5" />
+        </div>
+
         <div ref={viewportRef} className="overflow-hidden w-full">
           <div
             ref={trackRef}
@@ -255,7 +266,7 @@ export function VideoStoriesCarousel({
                       }}
                       src={story.videoUrl}
                       poster={story.posterUrl}
-                      preload="auto"
+                      preload="metadata"
                       autoPlay={!isPaused}
                       loop
                       muted={isMuted}
@@ -267,7 +278,7 @@ export function VideoStoriesCarousel({
                       src={story.posterUrl}
                       alt={product.name}
                       referrerPolicy="no-referrer"
-                      loading={isCanonicalBlock ? 'eager' : 'lazy'}
+                      loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover"
                     />
@@ -306,7 +317,7 @@ export function VideoStoriesCarousel({
                     className="absolute inset-0 w-full h-full flex items-center justify-center focus-visible:outline-2 focus-visible:outline-white"
                   >
                     {isPaused && (
-                      <span className="w-12 h-12 rounded-full bg-black/45 backdrop-blur-sm text-white flex items-center justify-center">
+                      <span className="w-12 h-12 rounded-full bg-black/60 text-white flex items-center justify-center">
                         <Play className="w-5 h-5 fill-white ml-0.5" />
                       </span>
                     )}
@@ -318,7 +329,7 @@ export function VideoStoriesCarousel({
                     tabIndex={isCanonicalBlock ? 0 : -1}
                     onClick={(e) => toggleMute(e, story)}
                     aria-label={isMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
-                    className="absolute bottom-[19.5%] right-[2.5%] w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/80 transition-colors z-10"
+                    className="absolute bottom-[19.5%] right-[2.5%] w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-black/85 transition-colors z-10"
                   >
                     {isMuted ? (
                       <VolumeX className="w-4 h-4" />
@@ -328,7 +339,7 @@ export function VideoStoriesCarousel({
                   </button>
 
                   {/* Bottom frosted product card */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-[#1B212A]/80 backdrop-blur-md rounded-[14px] p-2 flex items-center justify-between gap-2 border border-white/20 z-10">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-[#1B212A]/92 rounded-[14px] p-2 flex items-center justify-between gap-2 border border-white/20 z-10">
                     <div className="flex items-center gap-2 min-w-0">
                       <img
                         src={story.thumbUrl}
